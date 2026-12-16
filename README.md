@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Peaceful Warrior / Мирний воїн
 
-## Getting Started
+Двомовний односторінковий Next.js-сайт проєкту «Мирний воїн».
 
-First, run the development server:
+## Запуск
+
+Потрібні Node.js 20+ і npm.
 
 ```bash
+cd peaceful-warrior
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сторінки:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `http://localhost:3000/uk` — українська;
+- `http://localhost:3000/en` — англійська;
+- `http://localhost:3000/` — перенаправлення на `/uk`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Перевірки
 
-## Learn More
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Контент і переклади
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Основний двомовний контент зберігається у `src/content.ts`. Сторінки локалей знаходяться в `src/app/[locale]/page.tsx`, а спільний інтерфейс — у `src/components/Site.tsx`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+При зміні тексту не вигадувати відсутні факти. Новий переклад має відповідати структуру української та англійської версій.
 
-## Deploy on Vercel
+## Логотип і медіа
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Логотип знаходиться в `public/logo.png`. Файли з папки `media` додані до локальної папки `public/media`. Перед публічним деплоєм потрібно окремо підтвердити права й дозвіл на зображення конкретних людей.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Реєстр і правила публікації описані в `MEDIA_REGISTRY.md`.
+
+Перед додаванням медіафайла:
+
+1. Додати файл до `public/media/<direction>/`.
+2. Зафіксувати дозвіл у реєстрі.
+3. Додати перевірений двомовний опис і альтернативний текст.
+4. Запустити lint, typecheck, build і перевірити сторінку в браузері.
+
+## Контакти та підтримка
+
+Конкретні контакти й платіжні посилання навмисно не додані: у вихідних даних їх немає. Не додавати фіктивну форму, адресу, електронну пошту чи платіжну кнопку.
+
+## Розгортання на Vercel
+
+1. Створити Git-репозиторій із папки `peaceful-warrior` або підключити наявний репозиторій.
+2. Підключити проєкт у Vercel як Next.js-проєкт.
+3. Використати стандартну збірку `npm run build`.
+4. Після налаштування домену перевірити `/uk`, `/en` і `/`.
+
+Деплой не виконано, доки не отримано доступ до репозиторію, домену або Vercel.
