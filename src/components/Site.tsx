@@ -45,7 +45,7 @@ function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Locale })
                 <Image src={item.src} alt={locale === "uk" ? item.altUk : item.altEn} fill sizes="(max-width: 700px) 82vw, 360px" />
               ) : (
                 <>
-                  <video src={item.src} muted preload="metadata" playsInline />
+                  <video src={item.src} poster={item.poster} muted preload="metadata" playsInline />
                   <span className="video-mark" aria-hidden="true">▶</span>
                 </>
               )}
@@ -63,7 +63,7 @@ function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Locale })
           {active.type === "image" ? (
             <Image className="modal-media" src={active.src} alt={locale === "uk" ? active.altUk : active.altEn} width={1600} height={1200} sizes="90vw" />
           ) : (
-            <video className="modal-media" src={active.src} controls autoPlay playsInline aria-label={locale === "uk" ? active.altUk : active.altEn} />
+            <video className="modal-media" src={active.src} poster={active.poster} controls autoPlay playsInline aria-label={locale === "uk" ? active.altUk : active.altEn} />
           )}
         </div>
       )}
