@@ -5,6 +5,11 @@ export type MediaItem = {
   altEn: string;
 };
 
+export const storyMedia: MediaItem[] = [
+  { src: "/media/story/Ігор.jpg", type: "image", altUk: "Ігор Соколовський, організатор проєкту «Мирний воїн»", altEn: "Igor Sokolovskyi, founder of the Peaceful Warrior project" },
+  { src: "/media/story/Ігор2.jpg", type: "image", altUk: "Ігор Соколовський під час тренування", altEn: "Igor Sokolovskyi during a training session" },
+];
+
 export const mediaByDirection: Record<"military" | "youth" | "children", MediaItem[]> = {
   military: [
     { src: "/media/military/військові 1.jpg", type: "image", altUk: "Матеріал про напрям для військових та ветеранів", altEn: "Material from the military personnel and veterans program" },
@@ -17,11 +22,11 @@ export const mediaByDirection: Record<"military" | "youth" | "children", MediaIt
     { src: "/media/military/відео військові 2.MOV", type: "video", altUk: "Відео напряму для військових та ветеранів", altEn: "Video from the military personnel and veterans program" },
   ],
   youth: [
-    { src: "/media/youth/молодь 1.jpg", type: "image", altUk: "Матеріал напряму для молоді", altEn: "Material from the youth program" },
     { src: "/media/youth/молодь 2.jpg", type: "image", altUk: "Матеріал напряму для молоді", altEn: "Material from the youth program" },
     { src: "/media/youth/молодь 3.jpg", type: "image", altUk: "Матеріал напряму для молоді", altEn: "Material from the youth program" },
     { src: "/media/youth/молодь 4.jpg", type: "image", altUk: "Матеріал напряму для молоді", altEn: "Material from the youth program" },
     { src: "/media/youth/молодь 5.jpg", type: "image", altUk: "Матеріал напряму для молоді", altEn: "Material from the youth program" },
+    { src: "/media/youth/молодь 6.jpg", type: "image", altUk: "Матеріал напряму для молоді", altEn: "Material from the youth program" },    
     { src: "/media/youth/відео молодь 1.mp4", type: "video", altUk: "Відео напряму для молоді", altEn: "Video from the youth program" },
     { src: "/media/youth/відео молодь 2.MOV", type: "video", altUk: "Відео напряму для молоді", altEn: "Video from the youth program" },
     { src: "/media/youth/відео молодь 3.MOV", type: "video", altUk: "Відео напряму для молоді", altEn: "Video from the youth program" },

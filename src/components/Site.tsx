@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { content, type Locale } from "@/content";
-import { mediaByDirection, type MediaItem } from "@/media";
+import { mediaByDirection, storyMedia, type MediaItem } from "@/media";
 
 function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Locale }) {
   const railRef = useRef<HTMLDivElement>(null);
@@ -173,13 +173,16 @@ export function Site({ locale }: { locale: Locale }) {
               <p className="section-kicker">03</p>
               <h2 id="story-title">{t.story.title}</h2>
             </div>
-            <article className="body-copy">
-              <p className="lead">{t.story.intro}</p>
-              <details>
-                <summary>{t.readMore}</summary>
-                {t.story.full.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </details>
-            </article>
+            <div className="story-copy">
+              <article className="body-copy">
+                <p className="lead">{t.story.intro}</p>
+                <details>
+                  <summary>{t.readMore}</summary>
+                  {t.story.full.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </details>
+              </article>
+              <MediaGallery items={storyMedia} locale={locale} />
+            </div>
           </div>
         </section>
 

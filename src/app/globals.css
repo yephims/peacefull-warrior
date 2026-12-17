@@ -147,14 +147,17 @@ a { color: inherit; }
 .section h2 {
   margin: 0;
   font-family: "Wix Madefor Display", "Wix Madefor Text", "Aptos", sans-serif;
-  font-size: 60px;
+  font-size: 54px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 .split-layout > * { min-width: 0; }
 .body-copy { max-width: 720px; }
+.story-copy { display: grid; gap: 36px; min-width: 0; }
 .body-copy p, .lead { margin: 0 0 18px; }
 .lead { font-size: 22px; line-height: 1.5; }
 .direction-list { display: grid; gap: 88px; margin-top: 52px; }
@@ -166,8 +169,6 @@ a { color: inherit; }
   padding: 44px 0;
   border-top: 1px solid var(--line);
 }
-.direction:nth-child(even) .direction-copy { order: 2; }
-.direction:nth-child(even) .media-shell { order: 1; }
 .direction-copy { max-width: 430px; }
 .direction-number { color: var(--blue); font-size: 13px; font-weight: 800; }
 .direction h3 {
@@ -225,8 +226,6 @@ details p { margin: 18px 0 0; }
   .main-menu a { min-height: 44px; display: flex; align-items: center; color: var(--ink); }
   .split-layout { grid-template-columns: 1fr; gap: 32px; }
   .direction { grid-template-columns: 1fr; gap: 28px; }
-  .direction:nth-child(even) .direction-copy { order: 0; }
-  .direction:nth-child(even) .media-shell { order: 0; }
   .direction:last-child { border-bottom: 0; }
   .direction h3 { min-height: 0; }
   .footer-inner { align-items: flex-start; flex-wrap: wrap; }
@@ -241,7 +240,6 @@ details p { margin: 18px 0 0; }
   .hero h1 { font-size: 50px; }
   .hero-text { font-size: 18px; }
   .section { padding: 72px 0; }
-  .section h2 { font-size: 60px; }
   .lead { font-size: 19px; }
   .direction { padding: 26px 20px; }
 }
@@ -365,4 +363,30 @@ details p { margin: 18px 0 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* Заголовки h2: кегль зменшується на кожному брейкпоінті, щоб довгі слова
+   («Соколовського») не рвалися по літерах. Значення підібрані замірами:
+   найдовше слово має бути вужчим за колонку заголовка. Іде останнім, щоб
+   перекривати попередні правила. */
+@media (max-width: 1400px) {
+  .section h2 { font-size: 52px; }
+}
+@media (max-width: 1280px) {
+  .section h2 { font-size: 50px; }
+}
+@media (max-width: 1200px) {
+  .section h2 { font-size: 44px; }
+}
+@media (max-width: 1024px) {
+  .section h2 { font-size: 40px; }
+}
+@media (max-width: 960px) {
+  .section h2 { font-size: 38px; }
+}
+@media (max-width: 560px) {
+  .section h2 { font-size: 34px; }
+}
+@media (max-width: 400px) {
+  .section h2 { font-size: 30px; }
 }
