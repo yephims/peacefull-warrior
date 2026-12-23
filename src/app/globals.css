@@ -183,7 +183,10 @@ details summary { cursor: pointer; font-weight: 800; }
 details p { margin: 18px 0 0; }
 .support-section { background: var(--cream); color: var(--ink); }
 .support-inner { max-width: 820px; }
-.support-inner p:last-child { max-width: 620px; font-size: 20px; }
+.support-copy { max-width: 620px; }
+.support-copy p { margin: 0 0 16px; font-size: 20px; line-height: 1.6; }
+.support-copy p:first-child { font-size: 22px; font-weight: 600; }
+.support-copy p:last-child { margin-bottom: 0; }
 
 .footer { background: var(--blue); color: var(--white); padding: 28px 0; }
 .footer-inner {

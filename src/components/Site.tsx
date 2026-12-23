@@ -190,7 +190,9 @@ export function Site({ locale }: { locale: Locale }) {
           <div className="section-inner support-inner">
             <p className="section-kicker">04</p>
             <h2 id="support-title">{t.support.title}</h2>
-            <p>{t.support.text}</p>
+            <div className="support-copy">
+              {t.support.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
           </div>
         </section>
 

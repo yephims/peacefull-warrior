@@ -75,7 +75,13 @@ export const content = {
     },
     support: {
       title: "Підтримати проєкт",
-      text: "Допомога партнера може сприяти розвитку команди, простору та спеціалізованого обладнання. Для обговорення підтримки потрібно погоджений канал зв’язку.",
+      text: [
+        "Запрошую вас стати частиною команди підтримки проєкту «Мирний воїн».",
+        "Без вашої молитовної та фінансової підтримки продовжувати діяти — складно.",
+        "Адже перед нами багато викликів. І водночас багато витрат. І усі вони — постійні.",
+        "Тому ваш вклад надзвичайно цінний для нас!",
+        "Щиро дякуємо!",
+      ],
       label: "Про підтримку",
     },
     contact: {
@@ -160,7 +166,13 @@ export const content = {
     },
     support: {
       title: "Support the project",
-      text: "A partner’s support can contribute to the growth of the team, space, and specialized equipment. A verified communication channel is required to discuss support.",
+      text: [
+        "I invite you to join the supporting team of the «Peaceful Warrior» project.",
+        "It’s difficult to continue our work without your prayers and financial support.",
+        "Because we face many challenges. At the same time we have many expenses — and they’re ongoing.",
+        "Your contribution is incredibly valuable to us!",
+        "Thank you from the bottom of my heart!",
+      ],
       label: "About support",
     },
     contact: {
