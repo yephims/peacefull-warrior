@@ -5,6 +5,36 @@ import { useEffect, useRef, useState } from "react";
 import { content, type Locale } from "@/content";
 import { mediaByDirection, storyMedia, type MediaItem } from "@/media";
 
+function CopyValue({ label, value, copyLabel, copiedLabel }: { label: string; value: string; copyLabel: string; copiedLabel: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="account-row">
+      <span className="account-label">{label}</span>
+      <code className="account-value">{value}</code>
+      <button className="copy-button" type="button" onClick={copy} aria-label={`${copyLabel}: ${label}`}>
+        {copied ? copiedLabel : copyLabel}
+      </button>
+    </div>
+  );
+}
+
 function MediaGallery({ items, locale }: { items: MediaItem[]; locale: Locale }) {
   const railRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<MediaItem | null>(null);
@@ -193,6 +223,64 @@ export function Site({ locale }: { locale: Locale }) {
             <div className="support-copy">
               {t.support.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
+
+            <div className="support-grid">
+              <article className="support-card support-card-accent">
+                <h3>{t.support.bank.title}</h3>
+                <p className="support-note">{t.support.bank.note}</p>
+                <a className="primary-button support-button" href={t.support.bank.url} target="_blank" rel="noopener noreferrer">
+                  {t.support.bank.urlLabel}
+                </a>
+                <CopyValue
+                  label={t.support.bank.cardLabel}
+                  value={t.support.bank.card}
+                  copyLabel={t.support.copy}
+                  copiedLabel={t.support.copied}
+                />
+              </article>
+
+              <article className="support-card">
+                <h3>{t.support.usd.title}</h3>
+                {t.support.usd.accounts.map((account) => (
+                  <CopyValue
+                    key={account.value}
+                    label={account.label}
+                    value={account.value}
+                    copyLabel={t.support.copy}
+                    copiedLabel={t.support.copied}
+                  />
+                ))}
+                <p className="support-receiver">
+                  <span>{t.support.usd.receiverLabel}</span>
+                  {t.support.usd.receiver}
+                </p>
+              </article>
+
+              <article className="support-card support-card-wide">
+                <h3>{t.support.eur.title}</h3>
+                <p className="support-note">{t.support.eur.note}</p>
+                <div className="support-options">
+                  {t.support.eur.options.map((option) => (
+                    <div className="support-option" key={option.name}>
+                      <p className="support-option-name">{option.name}</p>
+                      {option.accounts.map((account) => (
+                        <CopyValue
+                          key={`${option.name}-${account.value}`}
+                          label={account.label}
+                          value={account.value}
+                          copyLabel={t.support.copy}
+                          copiedLabel={t.support.copied}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <p className="support-receiver">
+                  <span>{t.support.eur.receiverLabel}</span>
+                  {t.support.eur.receiver}
+                </p>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -202,7 +290,42 @@ export function Site({ locale }: { locale: Locale }) {
               <p className="section-kicker">05</p>
               <h2 id="contact-title">{t.contact.title}</h2>
             </div>
-            <p className="lead">{t.contact.text}</p>
+            <div className="contact-copy">
+              <p className="lead">{t.contact.text}</p>
+              <ul className="contact-list">
+                {t.contact.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      <span className="contact-label">{link.label}</span>
+                      <span className="contact-handle">{link.handle}</span>
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href={`tel:${t.contact.phone}`}>
+                    <span className="contact-label">{t.contact.phoneLabel}</span>
+                    <span className="contact-handle">{t.contact.phone}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={t.contact.whatsapp} target="_blank" rel="noopener noreferrer">
+                    <span className="contact-label">{t.contact.whatsappLabel}</span>
+                    <span className="contact-handle">{t.contact.phone}</span>
+                  </a>
+                </li>
+              </ul>
+              <div className="contact-qr">
+                <p className="contact-qr-title">{t.contact.qrTitle}</p>
+                <div className="contact-qr-grid">
+                  {t.contact.qr.map((item) => (
+                    <figure key={item.src}>
+                      <Image src={item.src} alt={item.alt} width={320} height={320} sizes="(max-width: 700px) 40vw, 160px" />
+                      <figcaption>{item.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>

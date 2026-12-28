@@ -83,10 +83,65 @@ export const content = {
         "Щиро дякуємо!",
       ],
       label: "Про підтримку",
+      bank: {
+        title: "Банка Monobank",
+        note: "У гривнях",
+        url: "https://send.monobank.ua/jar/4R1VPnxVbS",
+        urlLabel: "Перейти до банки",
+        cardLabel: "Номер картки банки",
+        card: "4874 1000 3297 6535",
+      },
+      usd: {
+        title: "Поповнення в USD",
+        accounts: [
+          { label: "IBAN", value: "UA363220010000026203386556360" },
+          { label: "SWIFT / BIC", value: "UNJSUAUKXXX" },
+        ],
+        receiverLabel: "Отримувач",
+        receiver: "SOKOLOVSKYI IHOR",
+      },
+      eur: {
+        title: "Поповнення в EUR",
+        note: "Два варіанти переказу — SEPA та SWIFT.",
+        options: [
+          {
+            name: "SEPA",
+            accounts: [
+              { label: "IBAN", value: "GB69CLJU00997192064485" },
+              { label: "BIC", value: "CLJUGB21" },
+            ],
+          },
+          {
+            name: "SWIFT",
+            accounts: [
+              { label: "IBAN", value: "UA783220010000026202386576299" },
+              { label: "SWIFT / BIC", value: "UNJSUAUKXXX" },
+            ],
+          },
+        ],
+        receiverLabel: "Отримувач",
+        receiver: "SOKOLOVSKYI IHOR",
+      },
+      copy: "Копіювати",
+      copied: "Скопійовано",
     },
     contact: {
       title: "Контакти",
-      text: "Підтверджені контакти поки не оприлюднені. Додати конкретний канал зв’язку можна після погодження даних власником проєкту.",
+      text: "Напишіть нам у зручному каналі або відскануйте QR-код, щоб перейти до Instagram.",
+      phoneLabel: "Telegram / WhatsApp",
+      phone: "+380961004847",
+      whatsapp: "https://wa.me/380961004847",
+      whatsappLabel: "Написати у WhatsApp",
+      links: [
+        { label: "Instagram «Мирний воїн»", handle: "@peaceful.warrior.ternopil", href: "https://www.instagram.com/peaceful.warrior.ternopil" },
+        { label: "Instagram Ігоря Соколовського", handle: "@igorsokolovskyi", href: "https://www.instagram.com/igorsokolovskyi" },
+        { label: "Facebook Ігоря Соколовського", handle: "Igor Sokolovskyi", href: "https://www.facebook.com/share/1L7NRbTTwH/" },
+      ],
+      qrTitle: "QR-коди Instagram",
+      qr: [
+        { src: "/media/contact/qr-insta-pw.jpg", alt: "QR-код Instagram проєкту «Мирний воїн» — @peaceful.warrior.ternopil", caption: "«Мирний воїн»" },
+        { src: "/media/contact/qr-insta-igor.jpg", alt: "QR-код Instagram Ігоря Соколовського — @igorsokolovskyi", caption: "Ігор Соколовський" },
+      ],
     },
     footer: "Проєкт “Мирний воїн”",
     readMore: "Читати повністю",
@@ -174,10 +229,65 @@ export const content = {
         "Thank you from the bottom of my heart!",
       ],
       label: "About support",
+      bank: {
+        title: "Monobank jar",
+        note: "In hryvnia",
+        url: "https://send.monobank.ua/jar/4R1VPnxVbS",
+        urlLabel: "Open the jar",
+        cardLabel: "Jar card number",
+        card: "4874 1000 3297 6535",
+      },
+      usd: {
+        title: "Top up in USD",
+        accounts: [
+          { label: "IBAN", value: "UA363220010000026203386556360" },
+          { label: "SWIFT / BIC", value: "UNJSUAUKXXX" },
+        ],
+        receiverLabel: "Receiver",
+        receiver: "SOKOLOVSKYI IHOR",
+      },
+      eur: {
+        title: "Top up in EUR",
+        note: "Two transfer options — SEPA and SWIFT.",
+        options: [
+          {
+            name: "SEPA",
+            accounts: [
+              { label: "IBAN", value: "GB69CLJU00997192064485" },
+              { label: "BIC", value: "CLJUGB21" },
+            ],
+          },
+          {
+            name: "SWIFT",
+            accounts: [
+              { label: "IBAN", value: "UA783220010000026202386576299" },
+              { label: "SWIFT / BIC", value: "UNJSUAUKXXX" },
+            ],
+          },
+        ],
+        receiverLabel: "Receiver",
+        receiver: "SOKOLOVSKYI IHOR",
+      },
+      copy: "Copy",
+      copied: "Copied",
     },
     contact: {
       title: "Contact",
-      text: "Verified contact details have not yet been published. A specific communication channel may be added after the project owner approves the data.",
+      text: "Write to us in the channel that suits you, or scan a QR code to open Instagram.",
+      phoneLabel: "Telegram / WhatsApp",
+      phone: "+380961004847",
+      whatsapp: "https://wa.me/380961004847",
+      whatsappLabel: "Message on WhatsApp",
+      links: [
+        { label: "Peaceful Warrior on Instagram", handle: "@peaceful.warrior.ternopil", href: "https://www.instagram.com/peaceful.warrior.ternopil" },
+        { label: "Igor Sokolovskyi on Instagram", handle: "@igorsokolovskyi", href: "https://www.instagram.com/igorsokolovskyi" },
+        { label: "Igor Sokolovskyi on Facebook", handle: "Igor Sokolovskyi", href: "https://www.facebook.com/share/1L7NRbTTwH/" },
+      ],
+      qrTitle: "Instagram QR codes",
+      qr: [
+        { src: "/media/contact/qr-insta-pw.jpg", alt: "Instagram QR code of the Peaceful Warrior project — @peaceful.warrior.ternopil", caption: "Peaceful Warrior" },
+        { src: "/media/contact/qr-insta-igor.jpg", alt: "Instagram QR code of Igor Sokolovskyi — @igorsokolovskyi", caption: "Igor Sokolovskyi" },
+      ],
     },
     footer: "Peaceful Warrior Project",
     readMore: "Read more",
