@@ -128,14 +128,13 @@ export const content = {
     contact: {
       title: "Контакти",
       text: "Напишіть нам у зручному каналі або відскануйте QR-код, щоб перейти до Instagram.",
-      phoneLabel: "Telegram / WhatsApp",
       phone: "+380961004847",
-      whatsapp: "https://wa.me/380961004847",
-      whatsappLabel: "Написати у WhatsApp",
-      links: [
-        { label: "Instagram «Мирний воїн»", handle: "@peaceful.warrior.ternopil", href: "https://www.instagram.com/peaceful.warrior.ternopil" },
-        { label: "Instagram Ігоря Соколовського", handle: "@igorsokolovskyi", href: "https://www.instagram.com/igorsokolovskyi" },
-        { label: "Facebook Ігоря Соколовського", handle: "Igor Sokolovskyi", href: "https://www.facebook.com/share/1L7NRbTTwH/" },
+      socials: [
+        { icon: "instagram", short: "Мирний воїн", label: "Instagram «Мирний воїн»", handle: "@peaceful.warrior.ternopil", href: "https://www.instagram.com/peaceful.warrior.ternopil" },
+        { icon: "instagram", short: "Ігор", label: "Instagram Ігоря Соколовського", handle: "@igorsokolovskyi", href: "https://www.instagram.com/igorsokolovskyi" },
+        { icon: "facebook", short: "Facebook", label: "Facebook Ігоря Соколовського", handle: "Igor Sokolovskyi", href: "https://www.facebook.com/share/1L7NRbTTwH/" },
+        { icon: "telegram", short: "Telegram", label: "Telegram", handle: "+380961004847", href: "https://t.me/+380961004847" },
+        { icon: "whatsapp", short: "WhatsApp", label: "WhatsApp", handle: "+380961004847", href: "https://wa.me/380961004847" },
       ],
       qrTitle: "QR-коди Instagram",
       qr: [
@@ -274,14 +273,13 @@ export const content = {
     contact: {
       title: "Contact",
       text: "Write to us in the channel that suits you, or scan a QR code to open Instagram.",
-      phoneLabel: "Telegram / WhatsApp",
       phone: "+380961004847",
-      whatsapp: "https://wa.me/380961004847",
-      whatsappLabel: "Message on WhatsApp",
-      links: [
-        { label: "Peaceful Warrior on Instagram", handle: "@peaceful.warrior.ternopil", href: "https://www.instagram.com/peaceful.warrior.ternopil" },
-        { label: "Igor Sokolovskyi on Instagram", handle: "@igorsokolovskyi", href: "https://www.instagram.com/igorsokolovskyi" },
-        { label: "Igor Sokolovskyi on Facebook", handle: "Igor Sokolovskyi", href: "https://www.facebook.com/share/1L7NRbTTwH/" },
+      socials: [
+        { icon: "instagram", short: "Peaceful Warrior", label: "Peaceful Warrior on Instagram", handle: "@peaceful.warrior.ternopil", href: "https://www.instagram.com/peaceful.warrior.ternopil" },
+        { icon: "instagram", short: "Igor", label: "Igor Sokolovskyi on Instagram", handle: "@igorsokolovskyi", href: "https://www.instagram.com/igorsokolovskyi" },
+        { icon: "facebook", short: "Facebook", label: "Igor Sokolovskyi on Facebook", handle: "Igor Sokolovskyi", href: "https://www.facebook.com/share/1L7NRbTTwH/" },
+        { icon: "telegram", short: "Telegram", label: "Telegram", handle: "+380961004847", href: "https://t.me/+380961004847" },
+        { icon: "whatsapp", short: "WhatsApp", label: "WhatsApp", handle: "+380961004847", href: "https://wa.me/380961004847" },
       ],
       qrTitle: "Instagram QR codes",
       qr: [

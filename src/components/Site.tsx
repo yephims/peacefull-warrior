@@ -5,6 +5,39 @@ import { useEffect, useRef, useState } from "react";
 import { content, type Locale } from "@/content";
 import { mediaByDirection, storyMedia, type MediaItem } from "@/media";
 
+type SocialIconName = "instagram" | "facebook" | "telegram" | "whatsapp";
+
+function SocialIcon({ name }: { name: SocialIconName }) {
+  if (name === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (name === "facebook") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.6-1.5h1.4V5.1c-.3 0-1.3-.1-2.4-.1-2.3 0-3.9 1.4-3.9 4V11H7.8v3h2.4v7h3.3z" />
+      </svg>
+    );
+  }
+  if (name === "telegram") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M9.04 15.47 8.9 19.4c.5 0 .72-.22.98-.48l2.35-2.26 4.87 3.57c.9.5 1.53.24 1.77-.82l3.2-15.03c.29-1.33-.48-1.85-1.35-1.53L1.6 9.9c-1.3.5-1.28 1.23-.22 1.56l4.6 1.44 10.66-6.72c.5-.33.96-.15.6.18L9.04 15.47z" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.4-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+    </svg>
+  );
+}
+
 function CopyValue({ label, value, copyLabel, copiedLabel }: { label: string; value: string; copyLabel: string; copiedLabel: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -292,27 +325,22 @@ export function Site({ locale }: { locale: Locale }) {
             </div>
             <div className="contact-copy">
               <p className="lead">{t.contact.text}</p>
-              <ul className="contact-list">
-                {t.contact.links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href} target="_blank" rel="noopener noreferrer">
-                      <span className="contact-label">{link.label}</span>
-                      <span className="contact-handle">{link.handle}</span>
+              <ul className="contact-socials">
+                {t.contact.socials.map((social) => (
+                  <li key={social.href}>
+                    <a
+                      className={`social-link social-${social.icon}`}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${social.label} — ${social.handle}`}
+                      title={`${social.label} — ${social.handle}`}
+                    >
+                      <span className="social-icon"><SocialIcon name={social.icon} /></span>
+                      <span className="social-caption">{social.short}</span>
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href={`tel:${t.contact.phone}`}>
-                    <span className="contact-label">{t.contact.phoneLabel}</span>
-                    <span className="contact-handle">{t.contact.phone}</span>
-                  </a>
-                </li>
-                <li>
-                  <a href={t.contact.whatsapp} target="_blank" rel="noopener noreferrer">
-                    <span className="contact-label">{t.contact.whatsappLabel}</span>
-                    <span className="contact-handle">{t.contact.phone}</span>
-                  </a>
-                </li>
               </ul>
               <div className="contact-qr">
                 <p className="contact-qr-title">{t.contact.qrTitle}</p>
