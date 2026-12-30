@@ -272,6 +272,20 @@ export function Site({ locale }: { locale: Locale }) {
                 />
               </article>
 
+              <article className="support-card support-card-accent">
+                <h3>{t.support.paypal.title}</h3>
+                <p className="support-note">{t.support.paypal.note}</p>
+                <a className="primary-button support-button" href={t.support.paypal.url} target="_blank" rel="noopener noreferrer">
+                  {t.support.paypal.urlLabel}
+                </a>
+                <CopyValue
+                  label={t.support.paypal.emailLabel}
+                  value={t.support.paypal.email}
+                  copyLabel={t.support.copy}
+                  copiedLabel={t.support.copied}
+                />
+              </article>
+
               <article className="support-card">
                 <h3>{t.support.usd.title}</h3>
                 {t.support.usd.accounts.map((account) => (
@@ -289,7 +303,7 @@ export function Site({ locale }: { locale: Locale }) {
                 </p>
               </article>
 
-              <article className="support-card support-card-wide">
+              <article className="support-card">
                 <h3>{t.support.eur.title}</h3>
                 <p className="support-note">{t.support.eur.note}</p>
                 <div className="support-options">

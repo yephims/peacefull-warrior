@@ -218,7 +218,7 @@ details p { margin: 18px 0 0; }
   letter-spacing: 0.04em;
 }
 .support-receiver span { color: var(--text-muted); font-weight: 500; letter-spacing: 0; }
-.support-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.support-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .support-option { display: grid; gap: 10px; align-content: start; }
 .support-option-name {
   margin: 0;

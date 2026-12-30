@@ -91,6 +91,14 @@ export const content = {
         cardLabel: "Номер картки банки",
         card: "4874 1000 3297 6535",
       },
+      paypal: {
+        title: "PayPal",
+        note: "У доларах США",
+        url: "https://www.paypal.com/donate/?business=ig.sokolovskyi%40gmail.com&currency_code=USD",
+        urlLabel: "Перейти до PayPal",
+        emailLabel: "Email отримувача",
+        email: "ig.sokolovskyi@gmail.com",
+      },
       usd: {
         title: "Поповнення в USD",
         accounts: [
@@ -235,6 +243,14 @@ export const content = {
         urlLabel: "Open the jar",
         cardLabel: "Jar card number",
         card: "4874 1000 3297 6535",
+      },
+      paypal: {
+        title: "PayPal",
+        note: "In US dollars",
+        url: "https://www.paypal.com/donate/?business=ig.sokolovskyi%40gmail.com&currency_code=USD",
+        urlLabel: "Open PayPal",
+        emailLabel: "Recipient email",
+        email: "ig.sokolovskyi@gmail.com",
       },
       usd: {
         title: "Top up in USD",
